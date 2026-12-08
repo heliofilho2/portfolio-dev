@@ -10,7 +10,7 @@ export default async function LoginPage() {
   if (await isAdmin()) redirect('/admin')
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-10">
+    <main className="tema-claro min-h-screen flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-[380px] bg-surface border border-line rounded-[26px] p-6 sm:p-8 shadow-[0_30px_60px_-40px_rgba(30,28,25,.45)]">
         <div className="font-serif text-[28px] leading-none">
           helio<em className="text-accent">filho</em>.dev

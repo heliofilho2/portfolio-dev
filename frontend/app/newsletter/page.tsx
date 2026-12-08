@@ -5,14 +5,14 @@ import PageReveal from '@/components/PageReveal'
 import NewsletterForm from '@/components/NewsletterForm'
 
 export const metadata: Metadata = {
-  title: 'Newsletter | helio*filho*.dev',
+  title: 'Newsletter · Hélio Filho',
   description: 'A carta do Hélio: o bastidor dos vídeos, o material novo do cofre e os projetos em andamento.',
 }
 
 const parts = [
-  { title: 'Bastidor', text: 'O que deu errado no vídeo da semana.', bg: 'bg-peach', color: '#5E4A3E' },
-  { title: 'Do cofre', text: 'O achado novo da semana.', bg: 'bg-mint', color: '#3E5A48' },
-  { title: 'Projetos', text: 'O que mudou no que eu construo.', bg: 'bg-lilac', color: '#4A4466' },
+  { title: 'Bastidor', text: 'O que deu errado no vídeo da semana.', bg: 'bg-peach', color: '#A1A1A6' },
+  { title: 'Do cofre', text: 'O achado novo da semana.', bg: 'bg-mint', color: '#A1A1A6' },
+  { title: 'Projetos', text: 'O que mudou no que eu construo.', bg: 'bg-lilac', color: '#A1A1A6' },
 ]
 
 // TODO: "edições anteriores" precisa de um histórico real assim que a newsletter começar a sair.
@@ -31,7 +31,7 @@ export default function NewsletterPage() {
             O bastidor dos vídeos, o material novo do cofre e os projetos em andamento. Cinco minutos de leitura.
           </p>
           <div className="max-w-[480px] mx-auto">
-            <NewsletterForm variant="block" ctaLabel="Assinar grátis" />
+            <NewsletterForm variant="embed" />
           </div>
           <div className="font-mono text-[11.5px] text-subtle mt-3">sem spam · sai com 1 clique</div>
         </div>

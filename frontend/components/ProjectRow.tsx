@@ -7,7 +7,7 @@ export default function ProjectRow({ project: p, n, size = 'md' }: { project: Pr
   return (
     <Link
       href={`/projetos/${p.slug}`}
-      className="group grid grid-cols-[auto_minmax(0,1fr)] sm:grid-cols-[32px_auto_minmax(0,1fr)_auto] gap-x-4 sm:gap-x-5 items-center px-4 sm:px-5 py-3.5 sm:py-4 bg-surface border border-line rounded-2xl text-ink hover:text-ink transition-[transform,border-color] duration-300 hover:translate-x-1 hover:border-ink"
+      className="group grid grid-cols-[auto_minmax(0,1fr)] sm:grid-cols-[32px_auto_minmax(0,1fr)_auto] gap-x-4 sm:gap-x-5 items-center px-4 sm:px-5 py-3.5 sm:py-4 bg-surface border border-line rounded-2xl text-ink hover:text-ink transition-[transform,border-color] duration-300 hover:translate-x-1 hover:border-subtle"
     >
       <span className="hidden sm:block font-mono text-xs text-subtle">{String(n).padStart(2, '0')}.</span>
       <span className={`${icon} rounded-2xl ${toneBg[p.tone]} flex items-center justify-center font-serif italic`}>{initialOf(p.name)}</span>

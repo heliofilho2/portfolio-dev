@@ -1,0 +1,386 @@
+.topo {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 22px 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--h-muted);
+}
+.nav a:hover,
+.atual {
+  color: var(--h-ink);
+}
+
+.assinar {
+  background: var(--h-ink);
+  color: var(--h-bg) !important;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  font-weight: 700;
+}
+
+.main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 24px 0 32px;
+}
+
+.heroTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.h1 {
+  text-wrap: balance;
+  font-size: 46px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin: 0;
+  color: var(--h-muted);
+  font-size: 17px;
+  max-width: 520px;
+}
+
+.aneis {
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  gap: 8px;
+}
+
+.anel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.anelCirculo {
+  position: relative;
+  width: 108px;
+  height: 108px;
+}
+.anelCirculo svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.anelTraco {
+  animation: anel 1.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes anel {
+  from {
+    stroke-dashoffset: var(--d);
+  }
+}
+
+.anelValor {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  font-size: 17px;
+}
+
+.anelRotulo {
+  font-size: 12.5px;
+  color: var(--h-muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.h2 {
+  margin-top: 18px !important;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.redes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.rede {
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.redeNome {
+  font-size: 13px;
+  color: var(--h-subtle);
+}
+
+.redeValor {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.redeRotulo {
+  font-size: 13px;
+  color: var(--h-muted);
+}
+
+.fonte {
+  font-size: 11px;
+  color: var(--h-subtle);
+}
+
+.bloco {
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.blocoCab {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.blocoTitulo {
+  font-size: 14px;
+  color: var(--h-muted);
+}
+
+.frase {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  border-bottom: 1px solid var(--h-line-2);
+}
+
+.barra {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  transform-origin: bottom;
+  animation: h-sobe 0.8s var(--h-ease) both;
+}
+
+.eixo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--h-subtle);
+}
+
+.dupla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.funil {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.funilLinha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.trilho {
+  height: 10px;
+  background: #1e1e21;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.preenche {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left;
+  animation: largura 0.8s var(--h-ease) both;
+}
+@keyframes largura {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.top {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topItem {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 12px;
+  transition: background-color 0.15s;
+}
+.topItem:hover {
+  background: var(--h-hover);
+}
+
+.topImg {
+  flex: none;
+  width: 44px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--h-line-2);
+}
+
+.topTitulo {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.topViews {
+  font-size: 13px;
+  color: var(--h-muted);
+}
+
+/* Mesmas 12 colunas e o mesmo gap das barras: cada rótulo fica embaixo do seu mês. */
+.eixoMeses {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 11px;
+  color: var(--h-subtle);
+}
+
+.meses {
+  height: 182px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  border-bottom: 1px solid var(--h-line-2);
+}
+
+.mes {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+}
+.mes .barra {
+  flex: none;
+  border-radius: 2px;
+}
+
+.legenda {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--h-muted);
+}
+.legenda > span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.legenda i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+@media (max-width: 899px) {
+  .topo {
+    padding: 14px 18px;
+  }
+  .nav {
+    gap: 14px;
+  }
+  .nav a:not(.assinar):not(.atual) {
+    display: none;
+  }
+  .main {
+    padding: 8px 18px 48px;
+  }
+  .hero,
+  .dupla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .h1 {
+    font-size: 32px;
+  }
+  .anelCirculo {
+    width: 84px;
+    height: 84px;
+  }
+  .aneis {
+    padding: 18px 12px;
+  }
+}

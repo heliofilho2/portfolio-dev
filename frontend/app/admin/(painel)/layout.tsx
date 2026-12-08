@@ -9,7 +9,8 @@ export default async function PainelLayout({ children }: { children: React.React
   await requireAdmin()
 
   return (
-    <div className="min-h-screen">
+    // O painel continua no tema claro (tokens antigos em .tema-claro, app/globals.css).
+    <div className="tema-claro min-h-screen">
       <AdminNav />
       <div className="lg:pl-56">
         {adminMode === 'local' && (

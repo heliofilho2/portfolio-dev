@@ -6,7 +6,7 @@ import MediaImg from '@/components/MediaImg'
 import { getSiteSettings } from '@/lib/settings'
 
 export const metadata: Metadata = {
-  title: 'Sobre | helio*filho*.dev',
+  title: 'Sobre · Hélio Filho',
   description: 'Dev full-stack que cria conteúdo sobre tecnologia, IA e carreira.',
 }
 
@@ -14,10 +14,10 @@ export const revalidate = 86400
 
 // Cores dos cartões do "Agora", na ordem.
 const nowColors = [
-  { bg: 'bg-lilac', color: '#4F46C8' },
-  { bg: 'bg-butter', color: '#7A6420' },
-  { bg: 'bg-mint', color: '#3E6A4E' },
-  { bg: 'bg-peach', color: '#8A5A3E' },
+  { bg: 'bg-lilac', color: '#A1A1A6' },
+  { bg: 'bg-butter', color: '#A1A1A6' },
+  { bg: 'bg-mint', color: '#A1A1A6' },
+  { bg: 'bg-peach', color: '#A1A1A6' },
 ]
 
 export default async function SobrePage() {

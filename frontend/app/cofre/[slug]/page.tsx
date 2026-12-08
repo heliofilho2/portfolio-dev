@@ -25,7 +25,7 @@ const isVideoFile = (url: string) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url)
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = await getCofreItem((await params).slug)
-  if (!item) return { title: 'Não encontrado | helio*filho*.dev' }
+  if (!item) return { title: 'Não encontrado · Hélio Filho' }
   return {
     title: `${item.title} | Cofre do Hélio`,
     description: item.summary,
@@ -151,7 +151,7 @@ export default async function CofreItemPage({ params }: Props) {
 
           <aside data-reveal className="flex flex-col gap-3.5 self-start lg:sticky lg:top-24">
             {isVideo && (
-              <div className="bg-mint rounded-3xl p-5 text-[14.5px] leading-[1.5]" style={{ color: '#2E4A38' }}>
+              <div className="bg-mint rounded-3xl p-5 text-[14.5px] leading-[1.5]" style={{ color: '#C9C9CE' }}>
                 <strong className="font-semibold">Salvo no cofre.</strong> Esta página fica disponível pra sempre em Cofre, na aba Vídeos.
               </div>
             )}
@@ -185,7 +185,7 @@ export default async function CofreItemPage({ params }: Props) {
                     rel="noopener noreferrer"
                     className={`aspect-video rounded-[22px] sm:rounded-3xl ${toneBg[item.tone]} flex flex-col gap-3 items-center justify-center text-ink hover:text-ink group`}
                   >
-                    <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-surface flex items-center justify-center text-xl sm:text-2xl pl-1 shadow-[0_16px_32px_-16px_rgba(30,28,25,.4)] transition-transform duration-300 group-hover:scale-105">
+                    <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-surface flex items-center justify-center text-xl sm:text-2xl pl-1 transition-transform duration-300 group-hover:scale-105">
                       ▶
                     </span>
                     <span className="font-mono text-[11px] tracking-[0.12em] uppercase">{item.video_url ? 'Assistir o vídeo' : 'Assistir no Instagram'}</span>

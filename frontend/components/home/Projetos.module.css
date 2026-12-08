@@ -1,0 +1,220 @@
+.secao {
+  display: block;
+}
+
+.cabeca {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--h-ink);
+}
+
+.nota {
+  font-size: 13px;
+  color: var(--h-subtle);
+}
+
+.soCelular {
+  display: none;
+}
+
+.trilho {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+}
+
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 18px 18px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icone {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.inicial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--h-line-2);
+  color: var(--h-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nome {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--h-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selo {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--h-line);
+  color: var(--h-ink);
+  font-size: 12px;
+}
+
+.resumo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--h-muted);
+}
+
+.semSerie {
+  padding-bottom: 18px;
+}
+
+.grafico {
+  position: relative;
+  display: block;
+  margin: auto -18px 0;
+  padding-top: 14px;
+}
+
+.total {
+  /* Acima do gráfico, para a linha não passar por cima do texto. */
+  display: block;
+  padding: 0 18px 6px;
+  font-size: 11px;
+  color: var(--h-subtle);
+}
+
+.outros {
+  flex: 1;
+  min-width: 0;
+  padding: 18px;
+  border: 1px dashed var(--h-line-2);
+  border-radius: 18px;
+}
+
+.outrosTitulo {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--h-subtle);
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 0;
+  border-top: 1px solid var(--h-line-3);
+  color: var(--h-ink);
+  text-decoration: none;
+  transition: color 0.2s var(--h-ease);
+}
+
+.outroNome {
+  flex: none;
+  font-size: 13px;
+}
+
+.outroResumo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--h-subtle);
+}
+
+.todos {
+  justify-content: flex-start;
+  font-size: 13px;
+  color: var(--h-muted);
+}
+
+.todos:hover {
+  color: var(--h-ink);
+}
+
+@media (min-width: 900px) {
+  .linha {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .soDesktop {
+    display: none;
+  }
+
+  .soCelular {
+    display: inline;
+  }
+
+  .trilho {
+    display: flex;
+    gap: 12px;
+    margin: 0 -18px;
+    padding: 0 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 18px;
+    scrollbar-width: none;
+  }
+
+  .trilho::-webkit-scrollbar {
+    display: none;
+  }
+
+  .item {
+    flex: none;
+    width: 264px;
+    scroll-snap-align: start;
+  }
+}

@@ -1,6 +1,39 @@
 @import "tailwindcss";
 
+/* Tema escuro do site inteiro (fase 6 do plano "Dia e noite"): os mesmos valores da home
+   (components/home/home.css). Os nomes antigos (lilac, peach...) viraram tons escuros discretos
+   para as páginas que ainda usam essas classes. O /admin volta aos valores claros em .tema-claro. */
 @theme {
+  --color-bg: #0A0A0B;
+  --color-surface: #151517;
+  --color-ink: #EDEDED;
+  --color-ink-2: #C9C9CE;
+  --color-muted: #A1A1A6;
+  --color-subtle: #8A8A8F;
+  --color-line: #232326;
+  --color-chip: #1D1D20;
+  --color-accent: #EDEDED;
+  --color-hand: #A1A1A6;
+  --color-lilac: #19181F;
+  --color-mint: #151B18;
+  --color-peach: #1E1816;
+  --color-butter: #1C1B15;
+  --color-sky: #151A20;
+  --color-rose: #1E1719;
+  --color-prio-alta: #E07A6E;
+  --color-prio-media: #D9B44A;
+  --color-prio-baixa: #6E6E74;
+  --color-online: #7BB58E;
+
+  /* A serifa saiu dos títulos: só "de dia/de noite" usa a Instrument Serif, direto pela variável. */
+  --font-serif: var(--font-geist), system-ui, sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-hand: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Painel do /admin: continua no tema claro antigo. */
+.tema-claro {
   --color-bg: #F6F3EC;
   --color-surface: #FCFAF6;
   --color-ink: #1E1C19;
@@ -17,39 +50,41 @@
   --color-butter: #F5EDC6;
   --color-sky: #DCE8F3;
   --color-rose: #F4D9DC;
-  --color-prio-alta: #E07A6E;
-  --color-prio-media: #D9B44A;
   --color-prio-baixa: #B8B2A7;
-  --color-online: #7BB58E;
-
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-hand: var(--font-caveat), cursive;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  color-scheme: light;
 }
-
 @layer base {
+  html {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-bg text-ink font-sans antialiased;
+    font-variant-numeric: tabular-nums;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
 
   a {
     @apply text-accent;
+    transition: color 0.2s;
   }
 
   a:hover {
-    @apply text-ink;
+    @apply text-muted;
   }
 
   ::selection {
-    @apply bg-lilac;
+    background: #ededed;
+    color: #0a0a0b;
   }
 
   button {
@@ -76,35 +111,42 @@
     }
   }
 
+  /* Escala dos títulos em Geist, como a home: pesada, apertada e menor que a antiga em serifa. */
   .h-display {
     font-family: var(--font-serif);
-    font-size: clamp(50px, 8vw, 88px);
-    line-height: 0.9;
-    letter-spacing: -0.03em;
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
   .h-page {
     font-family: var(--font-serif);
-    font-size: clamp(38px, 5.5vw, 62px);
-    line-height: 0.98;
-    letter-spacing: -0.025em;
+    font-size: clamp(32px, 4.4vw, 46px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
   }
   .h-section {
     font-family: var(--font-serif);
-    font-size: clamp(32px, 4vw, 42px);
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
   .h-sub {
     font-family: var(--font-serif);
-    font-size: clamp(26px, 3.2vw, 32px);
-    line-height: 1.05;
+    font-size: clamp(21px, 2.6vw, 24px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
   }
   .h-block {
     font-family: var(--font-serif);
-    font-size: clamp(24px, 3vw, 28px);
-    line-height: 1.08;
+    font-size: clamp(19px, 2.4vw, 22px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
-
   .no-scrollbar {
     scrollbar-width: none;
   }
@@ -120,17 +162,14 @@
     color: var(--color-subtle);
   }
 
-  /* Anotação à mão — no máximo uma por seção, conforme o design */
+  /* A antiga anotação à mão virou um comentário discreto em mono, sem inclinação. */
   .hand-note {
     font-family: var(--font-hand);
-    font-size: 24px;
-    color: var(--color-hand);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-subtle);
     display: inline-block;
-  }
-  @media (max-width: 639px) {
-    .hand-note {
-      font-size: 20px;
-    }
   }
 
   /* Texto em markdown (páginas do cofre, README e diário dos projetos) */
@@ -235,6 +274,20 @@
     padding: 8px 10px;
     text-align: left;
   }
+}
+
+/* Fora das camadas para ganhar das utilities: o tema escuro não inclina a anotação, não usa
+   itálico de destaque nos títulos e dá peso aos títulos que antes eram serifa fina. */
+.hand-note {
+  rotate: none;
+}
+:is(h1, h2, h3, .h-display, .h-page, .h-section, .h-sub, .h-block, .font-serif) em {
+  font-style: normal;
+  color: var(--color-muted);
+}
+.font-serif {
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
 /* Reveal-on-scroll: estado inicial; lib/useReveal.ts marca data-in quando o bloco entra na tela.

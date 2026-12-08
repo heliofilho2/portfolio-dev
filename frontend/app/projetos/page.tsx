@@ -8,7 +8,7 @@ import { getProjects } from '@/lib/content'
 export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: 'Projetos | helio*filho*.dev',
+  title: 'Projetos · Hélio Filho',
   description: 'O que estou construindo: no ar, em obra e na gaveta.',
 }
 
