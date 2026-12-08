@@ -1,0 +1,30 @@
+/* Esqueleto da home: coluna fixa de 290 px à esquerda e os blocos à direita.
+   Abaixo de 900 px vira uma coluna só (a Coluna cuida do próprio visual no celular). */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px 32px 80px;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.main {
+  flex: 1 1 600px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 899px) {
+  .wrap {
+    flex-direction: column;
+    gap: 20px;
+    padding: 16px 18px 40px;
+  }
+  .main {
+    flex-basis: auto;
+    width: 100%;
+  }
+}

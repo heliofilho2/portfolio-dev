@@ -12,7 +12,7 @@ import { getSiteSettings } from '@/lib/settings'
 export const revalidate = 1800
 
 export const metadata: Metadata = {
-  title: 'Mídia Kit | helio*filho*.dev',
+  title: 'Mídia Kit · Hélio Filho',
   description:
     'Mídia kit do @heliofilhou: tecnologia, IA e reviews explicados para qualquer pessoa. Visualizações, público e reels de destaque atualizados direto do Instagram.',
 }
@@ -72,7 +72,7 @@ function SectionHead({ index, label, right }: { index: string; label: string; ri
 
 function BigStat({ value, label, tone }: { value: string; label: string; tone: string }) {
   return (
-    <div className={`${tone} border border-ink rounded-[22px] p-5 shadow-[3px_3px_0_#1E1C19] break-inside-avoid`}>
+    <div className={`${tone} border border-line rounded-[22px] p-5 break-inside-avoid`}>
       <div className="font-serif text-[clamp(38px,5.5vw,54px)] leading-none tracking-[-0.02em]">{value}</div>
       <div className="text-[14px] text-ink-2 mt-2 leading-snug">{label}</div>
     </div>
@@ -197,7 +197,7 @@ export default async function MediaKitPage() {
             <p className="text-ink-2 text-[17px] sm:text-[19px] leading-[1.45] mt-3 max-w-[580px]">{TAGLINE}</p>
             <p className="font-mono text-[12.5px] text-subtle mt-3">tech · IA · reviews</p>
           </div>
-          <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-surface shadow-[0_0_0_1px_#E4DDD0] shrink-0">
+          <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-surface shrink-0">
             <MediaImg src={avatarUrl} alt="Hélio Filho" width={144} height={144} priority className="w-full h-full object-cover" />
           </div>
         </section>
@@ -215,7 +215,7 @@ export default async function MediaKitPage() {
           >
             Falar sobre parceria →
           </a>
-          <PrintButton className="px-4.5 py-2.5 rounded-full border border-ink bg-surface text-[14.5px] font-medium cursor-pointer hover:bg-chip" />
+          <PrintButton className="px-4.5 py-2.5 rounded-full border border-line bg-surface text-[14.5px] font-medium cursor-pointer hover:bg-chip" />
         </div>
 
         {/* 02 · Os números */}
@@ -311,7 +311,7 @@ export default async function MediaKitPage() {
                     href={r.permalink ?? '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-ink hover:text-ink bg-surface border border-ink rounded-2xl overflow-hidden shadow-[3px_3px_0_#1E1C19]"
+                    className="block text-ink hover:text-ink bg-surface border border-line rounded-2xl overflow-hidden"
                   >
                     <div className="aspect-[9/14] bg-chip relative overflow-hidden">
                       {r.thumbnailUrl && <MediaImg src={r.thumbnailUrl} alt="" fill sizes="(min-width: 640px) 200px, 42vw" className="object-cover" />}
@@ -417,7 +417,7 @@ export default async function MediaKitPage() {
 
         <section
           data-reveal
-          className="bg-peach border border-ink rounded-[24px] p-6 sm:p-8 shadow-[4px_4px_0_#1E1C19] flex flex-col sm:flex-row sm:items-end gap-5 justify-between break-inside-avoid"
+          className="bg-peach border border-line rounded-[24px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end gap-5 justify-between break-inside-avoid"
         >
           <div>
             <h2 className="h-section">Vamos criar juntos?</h2>

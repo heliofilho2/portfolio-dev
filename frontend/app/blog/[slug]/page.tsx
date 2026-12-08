@@ -21,9 +21,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug)
-  if (!post) return { title: 'Post não encontrado | helio*filho*.dev' }
+  if (!post) return { title: 'Post não encontrado · Hélio Filho' }
   return {
-    title: `${post.title} | helio*filho*.dev`,
+    title: `${post.title} · Hélio Filho`,
     description: post.summary,
     openGraph: { title: post.title, description: post.summary, type: 'article', url: `https://heliofilho.dev/blog/${post.slug}`, images: [post.cover_url ?? '/helio.jpg'] },
   }

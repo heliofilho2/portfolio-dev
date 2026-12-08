@@ -9,7 +9,7 @@ import { fmtDate, getPosts, type Post } from '@/lib/content'
 export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: 'Blog | helio*filho*.dev',
+  title: 'Blog · Hélio Filho',
   description: 'Bastidores, relatórios dos projetos e o que ando aprendendo.',
 }
 
@@ -48,7 +48,7 @@ export default async function BlogPage() {
           <Link
             data-reveal
             href={`/blog/${first.slug}`}
-            className="grid md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] bg-surface border border-line rounded-[24px] overflow-hidden text-ink hover:text-ink transition-[box-shadow] duration-300 hover:shadow-[0_20px_40px_-28px_rgba(30,28,25,.45)]"
+            className="grid md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] bg-surface border border-line rounded-[24px] overflow-hidden text-ink hover:text-ink transition-[box-shadow] duration-300"
           >
             <span className="relative block aspect-[16/10] md:aspect-auto md:min-h-[320px] bg-chip">
               <Cover post={first} sizes="(min-width: 768px) 600px, 100vw" />
@@ -72,7 +72,7 @@ export default async function BlogPage() {
                 key={p.slug}
                 data-reveal
                 href={`/blog/${p.slug}`}
-                className="flex flex-col bg-surface border border-line rounded-[20px] overflow-hidden text-ink hover:text-ink transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-22px_rgba(30,28,25,.4)]"
+                className="flex flex-col bg-surface border border-line rounded-[20px] overflow-hidden text-ink hover:text-ink transition-[transform,box-shadow] duration-300 hover:-translate-y-1"
               >
                 <span className="relative block aspect-[16/9] bg-chip">
                   <Cover post={p} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" />

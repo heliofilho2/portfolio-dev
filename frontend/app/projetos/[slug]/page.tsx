@@ -20,8 +20,8 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject((await params).slug)
-  if (!project) return { title: 'Projeto não encontrado | helio*filho*.dev' }
-  return { title: `${project.name} | helio*filho*.dev`, description: project.summary }
+  if (!project) return { title: 'Projeto não encontrado · Hélio Filho' }
+  return { title: `${project.name} · Hélio Filho`, description: project.summary }
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -50,7 +50,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className="text-[17px] sm:text-lg leading-[1.5] text-muted max-w-[640px]">{p.summary}</p>
         </div>
 
-        <div data-reveal className="grid grid-cols-2 md:grid-cols-4 gap-x-4 my-8 border-t border-ink border-b border-b-line">
+        <div data-reveal className="grid grid-cols-2 md:grid-cols-4 gap-x-4 my-8 border-t border-line border-b border-b-line">
           {meta.map((m) => (
             <div key={m.label} className="py-3.5 min-w-0">
               <div className="label">{m.label}</div>
@@ -84,7 +84,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <div
             data-reveal
             className={`aspect-[16/9] sm:aspect-[16/8] rounded-[22px] sm:rounded-[28px] ${toneBg[p.tone]} flex items-center justify-center font-serif italic text-[clamp(88px,15vw,140px)]`}
-            style={{ color: 'rgba(30,28,25,.8)' }}
+            style={{ color: 'rgba(237,237,237,.85)' }}
           >
             {initialOf(p.name)}
           </div>
@@ -111,7 +111,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <div className="flex gap-2 flex-wrap items-center p-4 sm:p-6 rounded-3xl bg-surface border border-line">
                 {p.arch.map((label, i) => (
                   <span key={label} className="flex items-center gap-2">
-                    <span className="px-3 py-2.5 rounded-xl border border-ink bg-bg font-mono text-[12px]">{label}</span>
+                    <span className="px-3 py-2.5 rounded-xl border border-line bg-bg font-mono text-[12px]">{label}</span>
                     {i < p.arch.length - 1 && <span className="text-subtle">→</span>}
                   </span>
                 ))}

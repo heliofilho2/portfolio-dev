@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Em manutenção | helio*filho*.dev',
+  title: 'Em manutenção · Hélio Filho',
   description: 'O site está temporariamente em manutenção. Voltaremos em breve.',
   robots: { index: false, follow: false },
 }
@@ -32,7 +32,7 @@ export default function MaintenancePage() {
             href="https://www.linkedin.com/in/heliofilhoo/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-line text-ink text-sm font-medium hover:border-ink transition-colors w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-line text-ink text-sm font-medium hover:border-subtle transition-colors w-full sm:w-auto"
           >
             LinkedIn
           </a>
@@ -40,7 +40,7 @@ export default function MaintenancePage() {
             href="https://github.com/heliofilho2"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-line text-ink text-sm font-medium hover:border-ink transition-colors w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-line text-ink text-sm font-medium hover:border-subtle transition-colors w-full sm:w-auto"
           >
             GitHub
           </a>

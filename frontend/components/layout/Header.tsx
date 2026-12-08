@@ -1,45 +1,51 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import { AVATAR, NOME } from '@/lib/home/dados'
+import { substackUrl } from '@/lib/socials'
 
 const navItems = [
-  { href: '/', label: 'Início' },
-  { href: '/sobre', label: 'Sobre' },
-  { href: '/projetos', label: 'Projetos' },
   { href: '/cofre', label: 'Cofre' },
+  { href: '/projetos', label: 'Projetos' },
   { href: '/blog', label: 'Blog' },
-  { href: '/newsletter', label: 'Newsletter' },
+  { href: '/numeros', label: 'Números' },
+  { href: '/sobre', label: 'Sobre' },
 ]
 
-// Desktop: logo · nav · CTA numa linha, como no protótipo.
-// Celular: logo + CTA em cima, nav embaixo numa faixa que rola na horizontal.
+// Cabeçalho das páginas internas, com a cara da home: avatar e nome à esquerda, links em cinza
+// e "Assinar" (Substack) como único botão claro. No celular os links descem para uma faixa que rola.
 export default function Header({ active }: { active?: string }) {
   return (
-    <header className="sticky top-0 z-20 bg-bg/86 backdrop-blur-md border-b border-line">
-      <div className="wrap py-2.5 lg:py-3 flex items-center gap-x-5 gap-y-1.5 flex-wrap lg:flex-nowrap">
-        <Link href="/" className="font-serif text-[23px] lg:text-[25px] leading-none tracking-[-0.01em] text-ink hover:text-ink">
-          helio<em className="text-accent">filho</em>.dev
+    <header className="sticky top-0 z-20 bg-bg/85 backdrop-blur-md border-b border-line">
+      <div className="wrap py-2.5 flex items-center gap-x-6 gap-y-1 flex-wrap lg:flex-nowrap">
+        <Link href="/" className="flex items-center gap-3 min-h-11 font-bold tracking-[-0.02em] text-ink hover:text-ink">
+          <Image src={AVATAR} alt="" width={30} height={30} className="w-[30px] h-[30px] rounded-full object-cover" />
+          {NOME}
         </Link>
-        <nav className="order-last lg:order-none w-full lg:w-auto lg:ml-auto -mx-1 lg:mx-0 overflow-x-auto no-scrollbar">
-          <div className="flex gap-0.5 items-center w-max">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`px-3 py-1.5 rounded-full text-[13.5px] font-medium whitespace-nowrap transition-colors hover:text-ink ${
-                  active === item.href ? 'bg-chip text-ink' : 'text-muted'
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+        <nav aria-label="Principal" className="order-last lg:order-none w-full lg:w-auto lg:ml-auto -mx-2 lg:mx-0 overflow-x-auto no-scrollbar">
+          <div className="flex items-center w-max">
+            {navItems.map((item) => {
+              const atual = active === item.href
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={atual ? 'page' : undefined}
+                  className={`inline-flex items-center min-h-11 px-2.5 text-[14px] whitespace-nowrap hover:text-ink ${atual ? 'text-ink font-medium' : 'text-muted'}`}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
           </div>
         </nav>
-        <Link
-          href="/newsletter"
-          className="ml-auto lg:ml-0 whitespace-nowrap px-3.5 lg:px-4 py-2 rounded-full bg-ink text-surface hover:text-surface text-[13px] lg:text-[13.5px] font-medium transition-transform hover:-translate-y-px"
+        <a
+          href={`${substackUrl}/subscribe`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-auto lg:ml-0 inline-flex items-center min-h-11 px-3.5 rounded-lg bg-ink text-bg hover:text-bg hover:bg-[#d4d4d8] text-[13.5px] font-bold whitespace-nowrap"
         >
-          <span className="hidden sm:inline">Newsletter grátis</span>
-          <span className="sm:hidden">Newsletter</span>
-        </Link>
+          Assinar
+        </a>
       </div>
     </header>
   )

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "numeros": "node scripts/numeros-codigo.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2",

@@ -1,0 +1,249 @@
+/* Coluna fixa. Desktop: aside sticky de 290 px. Celular: bloco estático + cabeçalho e rodapé. */
+
+.coluna {
+  position: sticky;
+  top: 48px;
+  width: 290px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.topo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.texto {
+  min-width: 0;
+}
+
+.nome {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.bio {
+  margin: 8px 0 0;
+  color: var(--h-muted);
+}
+
+.bio b,
+.seguidores b {
+  color: var(--h-ink);
+  font-weight: 600;
+}
+
+.seguidores {
+  margin: 0;
+  color: var(--h-muted);
+}
+
+.substack {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  background: var(--h-ink);
+  color: var(--h-bg);
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-height: 44px;
+  font-weight: 700;
+  transition: transform 0.2s var(--h-ease);
+}
+.substack:hover {
+  transform: translateY(-1px);
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+
+.rede {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--h-muted);
+  font-size: 13px;
+  padding: 6px 0;
+  transition: color 0.2s;
+}
+.rede:hover {
+  color: var(--h-ink);
+}
+
+.botoes {
+  display: flex;
+  gap: 8px;
+}
+
+.botao {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  border: 1px solid var(--h-line-2);
+  border-radius: 10px;
+  padding: 10px;
+  background: transparent;
+  color: var(--h-ink);
+  font: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.botao:hover {
+  border-color: var(--h-line-hover);
+  background: var(--h-hover);
+}
+
+.links {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--h-subtle);
+}
+.links a {
+  display: inline-block;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+.links a:hover {
+  color: var(--h-ink);
+}
+
+/* Só existem no celular. */
+.cabecalho,
+.rodape {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .coluna {
+    position: static;
+    width: auto;
+    padding: 0;
+    gap: 12px;
+  }
+
+  .topo {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  /* O nome já está no cabeçalho; o h1 fica para leitor de tela. */
+  .nome {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bio {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .soDesktop {
+    display: none;
+  }
+
+  .redes {
+    column-gap: 14px;
+  }
+  .rede {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 18px;
+    background: rgba(10, 10, 11, 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--h-line-3);
+  }
+  .cabAvatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+  .cabNome {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .cabBotao {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    background: var(--h-ink);
+    color: var(--h-bg);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .rodape {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 8px 0 0;
+    scroll-margin-top: 56px;
+  }
+  .rodapeFrase {
+    margin: 0;
+    color: var(--h-muted);
+  }
+}
+
+/* Alvo de toque de 44 px nos links do rodapé no celular. */
+@media (max-width: 899px) {
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+}

@@ -3,10 +3,9 @@
 import { useMemo, useState } from 'react'
 import CofreCard from '@/components/CofreCard'
 import { cofreCategories, type CofreItem } from '@/lib/contentModel'
+import { normalize } from '@/lib/busca'
 
 const ALL = 'Tudo'
-
-const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
 export default function CofreGrid({ items }: { items: CofreItem[] }) {
   const [filter, setFilter] = useState(ALL)
@@ -43,7 +42,7 @@ export default function CofreGrid({ items }: { items: CofreItem[] }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Buscar no cofre…"
           aria-label="Buscar no cofre"
-          className="w-full sm:w-60 px-4 py-2 rounded-full border border-line bg-surface outline-none focus:border-ink text-[15px] sm:text-sm"
+          className="w-full sm:w-60 px-4 py-2 rounded-full border border-line bg-surface outline-none focus:border-subtle text-[15px] sm:text-sm"
         />
       </div>
 

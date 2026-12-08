@@ -8,7 +8,7 @@ import { getCofreItems } from '@/lib/content'
 export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: 'Cofre | helio*filho*.dev',
+  title: 'Cofre · Hélio Filho',
   description: 'Repos, livros, equipamento e a página de cada vídeo. Sem e-mail, sem cadastro.',
 }
 

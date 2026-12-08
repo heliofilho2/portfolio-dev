@@ -13,7 +13,7 @@ const instrumentSerif = Instrument_Serif({
 const geist = Geist({
   subsets: ['latin'],
   variable: '--font-geist',
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700', '800'],
 })
 
 const geistMono = Geist_Mono({
@@ -30,19 +30,18 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://heliofilho.dev'),
-  title: 'helio*filho*.dev',
+  title: 'Hélio Filho',
   description:
     'Dev full-stack que cria conteúdo sobre tecnologia, IA e carreira. Projetos e materiais: tudo mora aqui.',
   openGraph: {
-    title: 'helio*filho*.dev',
+    title: 'Hélio Filho',
     description: 'Dev full-stack que cria conteúdo sobre tecnologia, IA e carreira.',
     url: 'https://heliofilho.dev',
     locale: 'pt_BR',
     type: 'website',
     images: ['/helio.jpg'],
   },
-  // Sem ícone custom por enquanto (o antigo era o mascote). O navegador usa o ícone genérico
-  // até ter um novo arquivo pra colocar aqui.
+  // Ícone da aba: app/icon.png e app/apple-icon.png (a foto de fundo amarelo), lidos pelo Next.
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

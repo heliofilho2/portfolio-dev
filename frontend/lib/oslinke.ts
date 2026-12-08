@@ -30,6 +30,7 @@ async function fetchReels(query: string): Promise<OslinkeData> {
   try {
     const res = await fetch(`${url}/api/public/reels${query}`, {
       headers: { Authorization: `Bearer ${secret}` },
+      signal: AbortSignal.timeout(10_000), // Oslinke lento não pode segurar a geração da página
       next: { revalidate: 1800 }, // 30min: segue o mesmo espírito do cache de 10min do resto do site, sem bater toda hora numa API externa
     })
     if (!res.ok) return EMPTY
